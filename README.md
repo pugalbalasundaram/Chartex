@@ -1,4 +1,6 @@
-# Charex
+# Chartex
+
+<img src="assets/banner.svg" alt="Chartex — intelligent data analysis" width="100%"/>
 
 Charex is an intelligent data analysis platform powered by Gemini.
 
@@ -43,6 +45,16 @@ npm run dev
 ```
 
 ## Architecture
+
+```mermaid
+flowchart LR
+  User --> Web[Next.js frontend]
+  Web --> API[FastAPI backend]
+  API --> DB[(PostgreSQL / SQLite)]
+  API --> Agent[AI agent sandbox]
+  Agent --> Gemini[Google Gemini]
+  Agent --> Pandas[Pandas analysis]
+```
 
 - **Backend**: FastAPI, SQLAlchemy, Alembic, Pandas, Google GenAI SDK.
 - **Frontend**: Next.js, React, Tailwind CSS, Framer Motion, Recharts.
