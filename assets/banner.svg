@@ -1,1 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420"><rect width="1280" height="420" fill="#0b1020"/><circle cx="1080" cy="80" r="150" fill="#7c5cff" opacity=".25"/><circle cx="1180" cy="340" r="110" fill="#7c5cff" opacity=".18"/><text x="80" y="185" font-family="Arial,sans-serif" font-size="72" font-weight="700" fill="#ffffff">Chartex</text><text x="84" y="250" font-family="Arial,sans-serif" font-size="30" fill="#ffffff" opacity=".85">Intelligent data analysis powered by Gemini</text><rect x="84" y="290" width="180" height="10" rx="5" fill="#7c5cff"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" font-family="Poppins, sans-serif">
+  <rect width="1280" height="420" fill="#faf6ee"/>
+  <path d="M-40 330 C 260 240, 420 400, 700 300 S 1120 150, 1340 230" fill="none" stroke="#ff5c1a" stroke-width="3" opacity="0.55"/>
+  <path d="M-40 370 C 300 290, 480 430, 760 340 S 1140 200, 1340 280" fill="none" stroke="#171410" stroke-width="2" opacity="0.18"/>
+  <path d="M-40 290 C 240 210, 400 350, 680 260 S 1100 110, 1340 180" fill="none" stroke="#ff8a50" stroke-width="2" opacity="0.5"/>
+  <g fill="none" stroke="#171410" opacity="0.22">
+    <circle cx="1060" cy="190" r="128" stroke-width="1.6"/>
+    <circle cx="1060" cy="190" r="88" stroke-width="1.6" stroke-dasharray="3 7"/>
+    <ellipse cx="1060" cy="190" rx="168" ry="58" stroke-width="1.6" transform="rotate(-18 1060 190)"/>
+  </g>
+  <circle cx="1060" cy="190" r="34" fill="#ff5c1a"/>
+  <circle cx="1188" cy="190" r="9" fill="#171410"/>
+  <circle cx="972" cy="118" r="7" fill="#ff5c1a"/>
+  <circle cx="1130" cy="286" r="6" fill="#ff8a50"/>
+  <g transform="translate(96,96) scale(2.6)">
+    <path d="M45.5 16.5 A19.5 19.5 0 1 0 45.5 47.5" fill="none" stroke="#171410" stroke-width="7.5" stroke-linecap="round"/>
+    <polyline points="20,42 27.5,32.5 33.5,36.5 43,24.5" fill="none" stroke="#ff5c1a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="43" cy="24.5" r="4.6" fill="#ff5c1a"/>
+    <circle cx="20" cy="42" r="3" fill="#171410"/>
+  </g>
+  <text x="300" y="196" font-size="96" font-weight="800" letter-spacing="-3" fill="#171410">Chartex</text>
+  <text x="304" y="252" font-size="36" font-weight="600" fill="#ff5c1a">Ask your data anything.</text>
+  <text x="304" y="302" font-size="24" fill="#6f6a5e">AI data analysis studio · CSV → insights, charts &amp; answers</text>
+</svg>
