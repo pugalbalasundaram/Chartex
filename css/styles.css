@@ -9,8 +9,8 @@
   --radius:32px; --shadow:0 30px 70px rgba(90,55,20,.12);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{overflow-x:hidden;font-family:'Poppins',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{overflow-x:clip;font-family:'Poppins',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
 .ribbons{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .ribbon{fill:none;stroke-linecap:round}
 .r1{stroke:var(--accent);stroke-width:2.5;opacity:.28;stroke-dasharray:10 14;animation:flow 26s linear infinite}
@@ -18,7 +18,9 @@ body{overflow-x:hidden;font-family:'Poppins',system-ui,sans-serif;background:var
 .r3{stroke:var(--accent-2);stroke-width:2;opacity:.22;stroke-dasharray:4 10;animation:flow 34s linear infinite reverse}
 @keyframes flow{to{stroke-dashoffset:-480}}
 button,input,select{font-family:inherit}
-button{cursor:pointer}
+button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body:not([data-view="overview"]) .view.active{padding-top:26px}
 .dim{color:var(--dim)} .mt{margin-top:26px}
 .pulse-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(255,92,26,.5);animation:pulse 2.2s infinite;vertical-align:middle}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,92,26,.45)}70%{box-shadow:0 0 0 9px rgba(255,92,26,0)}100%{box-shadow:0 0 0 0 rgba(255,92,26,0)}}
@@ -131,7 +133,10 @@ button{cursor:pointer}
 .dropzone:hover,.dropzone.drag{border-color:var(--accent);background:var(--accent-pale);transform:scale(1.005)}
 .dropzone strong{font-size:1.15rem;letter-spacing:-.01em}
 .dropzone span{color:var(--dim);font-size:.88rem}
-.head-tools{display:flex;gap:10px;align-items:center}
+.head-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-width:0;max-width:100%}
+.head-tools input{flex:1 1 150px;min-width:0}
+.card,.view,.main{min-width:0}
+.table-wrap{max-width:100%}
 input[type=search],input[type=text],input[type=password],select{background:var(--paper);border:1px solid var(--line);
   color:var(--ink);border-radius:999px;padding:11px 18px;font-size:.9rem;outline:none;transition:.2s;min-width:0}
 select{border-radius:16px}
@@ -220,8 +225,9 @@ td.missing{color:var(--accent-deep);font-style:italic}
   .mobile-nav{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;bottom:14px;left:14px;right:14px;z-index:65;
     background:rgba(23,20,16,.94);backdrop-filter:blur(16px);border-radius:999px;padding:8px 10px;
     box-shadow:0 24px 50px rgba(23,20,16,.35)}
+  .mobile-nav{pointer-events:auto}
   .mobile-nav button{background:none;border:none;color:var(--faint);font-size:1.12rem;display:flex;flex-direction:column;
-    align-items:center;gap:1px;padding:6px 0;border-radius:999px;transition:.2s}
+    align-items:center;justify-content:center;gap:1px;padding:6px 0;min-height:52px;border-radius:999px;transition:.2s;pointer-events:auto}
   .mobile-nav button span{font-size:.64rem;font-weight:600}
   .mobile-nav button.active{color:#fff;background:var(--accent)}
 }

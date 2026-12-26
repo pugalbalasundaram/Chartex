@@ -352,16 +352,25 @@
 
   /* ---------- navigation ---------- */
   function switchView(view) {
+    if (!document.getElementById('view-' + view)) view = 'overview';
     document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + view));
-    document.querySelectorAll('#nav button, #mobileNav button').forEach(b =>
-      b.classList.toggle('active', b.dataset.view === view));
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // Hero + KPI strip belong to Overview only; hiding them elsewhere puts the
+    // chosen section at the top immediately instead of below the hero.
+    document.querySelectorAll('.overview-only').forEach(el => { el.hidden = view !== 'overview'; });
+    document.body.dataset.view = view;
+    document.querySelectorAll('#nav button, #mobileNav button').forEach(b => {
+      const on = b.dataset.view === view;
+      b.classList.toggle('active', on);
+      if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
   /* ---------- events ---------- */
   document.querySelectorAll('#nav button, #mobileNav button').forEach(b =>
     b.addEventListener('click', () => switchView(b.dataset.view)));
-  $('heroAskBtn').addEventListener('click', () => { switchView('ask'); $('askInput').focus(); });
+  document.querySelector('.brand').addEventListener('click', e => { e.preventDefault(); switchView('overview'); });
+  $('heroAskBtn').addEventListener('click', () => { switchView('ask'); if (window.innerWidth > 768) $('askInput').focus(); });
   $('fileInput').addEventListener('change', e => handleFile(e.target.files[0]));
   const dz = $('dropzone');
   dz.addEventListener('click', () => $('fileInput').click());
